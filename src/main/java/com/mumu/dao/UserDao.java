@@ -8,5 +8,9 @@ public interface UserDao {
     void insert(String username, String password);
 
     void update(User user);
+
+    void updateAvatar(String avatarUrl, Integer id);
+
+    void updatePwd(String newPwd, Integer id);
 }
 

@@ -4,10 +4,12 @@ import com.mumu.dao.UserDao;
 import com.mumu.pojo.User;
 import com.mumu.service.UserService;
 import com.mumu.utils.Md5Util;
+import com.mumu.utils.ThreadLocalUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -29,5 +31,19 @@ public class UserServiceImpl implements UserService {
     public void update(User user) {
         user.setUpdateTime(LocalDateTime.now());
         userDao.update(user);
+    }
+
+    @Override
+    public void updateAvatar(String avatarUrl) {
+        Map<String, Object> claims = ThreadLocalUtil.get();
+        Integer id = (Integer) claims.get("id");
+        userDao.updateAvatar(avatarUrl, id);
+    }
+
+    @Override
+    public void updatePwd(String newPwd) {
+        Map<String, Object> claims = ThreadLocalUtil.get();
+        Integer id = (Integer) claims.get("id");
+        userDao.updatePwd(Md5Util.getMD5String(newPwd), id);
     }
 }

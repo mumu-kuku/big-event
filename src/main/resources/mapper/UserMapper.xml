@@ -16,4 +16,10 @@
     <update id="update">
         UPDATE user SET nickname = #{nickname}, email = #{email}, update_time = #{updateTime} WHERE id = #{id};
     </update>
+    <update id="updateAvatar">
+        UPDATE user SET user_pic = #{avatarUrl}, update_time = NOW() WHERE id = #{id};
+    </update>
+    <update id="updatePwd">
+        UPDATE user SET password = #{newPwd}, update_time = NOW() WHERE id = #{id};
+    </update>
 </mapper>
