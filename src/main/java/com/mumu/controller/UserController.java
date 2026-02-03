@@ -59,7 +59,7 @@ public class UserController {
         }
     }
 
-    @GetMapping("/userinfo")
+    @GetMapping("/userInfo")
     public Result userInfo() {
         Map<String, Object> claims = ThreadLocalUtil.get();
         String username = (String) claims.get("username");
@@ -73,7 +73,7 @@ public class UserController {
         return Result.success("更新成功");
     }
 
-    @PatchMapping("/update/avatar")
+    @PatchMapping("/updateAvatar")
     public Result updateAvatar(@RequestParam @URL String avatarUrl) {
         System.out.println(avatarUrl);
         userService.updateAvatar(avatarUrl);
